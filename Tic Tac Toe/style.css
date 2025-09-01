@@ -1,0 +1,325 @@
+/* --- Premium Tic Tac Toe CSS --- */
+
+/* Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Baloo+Bhaina+2:wght@700&family=Roboto:wght@400;700&display=swap');
+
+:root {
+    --primary-gradient: linear-gradient(90deg, #7b2ff2 0%, #f357a8 100%);
+    --glass-bg: rgba(255,255,255,0.18);
+    --glass-border: rgba(255,255,255,0.35);
+    --shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.18);
+    --accent: #f357a8;
+    --accent-dark: #7b2ff2;
+    --text-dark: #2d0036;
+    --text-light: #fff;
+    --box-hover: rgba(123,47,242,0.08);
+    --win: #00e6a7;
+    --lose: #ff4d79;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #f3e7e9 0%, #e3eeff 100%);
+    font-family: 'Roboto', sans-serif;
+    color: var(--text-dark);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+}
+
+/* Premium Navbar */
+nav {
+    width: 100vw;
+    background: var(--primary-gradient);
+    color: var(--text-light);
+    height: 80px;
+    font-size: 2.2rem;
+    display: flex;
+    align-items: center;
+    padding: 0 48px;
+    font-family: 'Baloo Bhaina 2', cursive;
+    box-shadow: 0 8px 32px 0 rgba(123,47,242,0.18);
+    border-bottom-left-radius: 24px;
+    border-bottom-right-radius: 24px;
+    letter-spacing: 2.5px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(8px);
+}
+
+nav .brand {
+    font-weight: 700;
+    font-size: 2.4rem;
+    letter-spacing: 3px;
+    text-shadow: 0 2px 8px #f357a8a0;
+}
+
+nav ul {
+    list-style-type: none;
+    display: flex;
+    gap: 40px;
+    margin-left: auto;
+}
+
+nav ul li {
+    font-size: 1.2rem;
+    font-family: 'Roboto', sans-serif;
+    padding: 10px 22px;
+    border-radius: 12px;
+    transition: background 0.3s, color 0.3s, box-shadow 0.3s;
+    cursor: pointer;
+    font-weight: 500;
+    letter-spacing: 1px;
+    border: 2px solid transparent;
+}
+
+nav ul li:hover {
+    background: var(--glass-bg);
+    color: var(--accent);
+    border: 2px solid var(--accent);
+    box-shadow: 0 2px 12px 0 #f357a850;
+}
+
+/* Game Container */
+.gameContainer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2rem;
+    margin-top: 2rem;
+    width: 100%;
+}
+
+@media (min-width: 766px) {
+    .gameContainer {
+        flex-direction: row;
+        align-items: flex-start;
+        gap: 3rem;
+        margin-top: 3rem;
+    }
+}
+
+/* --- Premium Board Container --- */
+.container.position-relative {
+    width: 98vw;
+    max-width: 440px;
+    min-width: 180px;
+    min-height: 180px;
+    aspect-ratio: 1/1;
+    padding: 2vw;
+    background: var(--glass-bg);
+    border-radius: 40px;
+    box-shadow: 0 12px 48px 0 #7b2ff240, 0 1.5px 8px 0 #f357a830;
+    border: 2.5px solid var(--glass-border);
+    backdrop-filter: blur(18px);
+    display: grid;
+    grid-template-rows: 1fr 1fr calc(1fr + 5px);
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1vw;
+    position: relative;
+    overflow: hidden;
+    transition: box-shadow 0.3s;
+    padding-bottom: 20px;
+}
+.container.position-relative:hover {
+    box-shadow: 0 16px 64px 0 #7b2ff250, 0 2px 16px 0 #f357a850;
+    border-color: var(--accent);
+}
+
+/* Box: premium glass style */
+.box {
+    border: 2.5px solid #e0c3fc;
+    font-size: 2.5rem;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: rgba(255,255,255,0.30);
+    border-radius: 22px;
+    transition: background 0.2s, box-shadow 0.2s, transform 0.1s, border 0.2s;
+    box-shadow: 0 2px 12px 0 #7b2ff220;
+    user-select: none;
+    min-height: 65px;
+    backdrop-filter: blur(6px);
+    position: relative;
+    
+}
+.box:hover {
+    background: var(--box-hover);
+    transform: scale(1.06);
+    box-shadow: 0 4px 24px 0 #7b2ff250;
+    border: 2.5px solid var(--accent);
+}
+
+@media (min-width: 766px) {
+    .container.position-relative {
+        width: 60vw;
+        max-width: 340px;
+        min-width: 180px;
+        min-height: 180px;
+    }
+    .box {
+        font-size: 3.5rem;
+        min-height: 80px;
+    }
+}
+@media (min-width: 992px) {
+    .container.position-relative {
+        width: 340px;
+        max-width: 340px;
+        min-width: 220px;
+        min-height: 220px;
+    }
+    .box {
+        font-size: 4.5rem;
+        min-height: 100px;
+    }
+}
+@media (max-width: 560px) {
+    .container.position-relative {
+        gap: 0.5vw;
+        padding: 1vw;
+    }
+    .box {
+        min-height: 50px;
+        font-size: 1.5rem;
+    }
+}
+
+/* Win line: always responsive */
+.line {
+    background: linear-gradient(90deg, #00e6a7 0%, #f357a8 100%);
+    height: 5px;
+    width: 0;
+    position: absolute;
+    top: 0;
+    left: 0;
+    border-radius: 8px;
+    box-shadow: 0 2px 12px 0 #00e6a770;
+    transition: width 0.5s cubic-bezier(.68,-0.55,.27,1.55), 
+                transform 0.5s cubic-bezier(.68,-0.55,.27,1.55),
+                top 0.5s, left 0.5s;
+    z-index: 10;
+    pointer-events: none;
+}
+@media (max-width: 600px) {
+    .line {
+        height: 2vw;
+        border-radius: 3px;
+    }
+}
+@media (max-width: 366px) {
+    .line {
+        height: 1.5vw;
+        border-radius: 2px;
+    }
+}
+
+/* Game Info: responsive padding and font */
+.gameInfo {
+    padding: 1.5rem 1.5rem;
+    font-family: 'Baloo Bhaina 2', cursive;
+    background: var(--glass-bg);
+    border-radius: 24px;
+    box-shadow: var(--shadow);
+    border: 2px solid var(--glass-border);
+    backdrop-filter: blur(10px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 180px;
+    max-width: 90vw;
+    margin-bottom: 1rem;
+}
+
+.gameInfo h1 {
+    font-size: 2rem;
+    color: var(--accent-dark);
+    margin-bottom: 1rem;
+    letter-spacing: 2px;
+    text-shadow: 0 2px 8px #7b2ff220;
+}
+@media (min-width: 766px) {
+    .gameInfo h1 {
+        font-size: 2.4rem;
+    }
+}
+@media (min-width: 992px) {
+    .gameInfo h1 {
+        font-size: 2.8rem;
+    }
+}
+
+/* Info text */
+.info {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--accent-dark);
+    margin-bottom: 1rem;
+    letter-spacing: 1.5px;
+    text-shadow: 0 2px 8px #7b2ff220;
+}
+@media (min-width: 766px) {
+    .info {
+        font-size: 1.5rem;
+    }
+}
+
+/* Reset button: responsive width and margin */
+#reset {
+    margin: 1.5rem 0 0 0;
+    padding: 10px 32px;
+    background: var(--primary-gradient);
+    border-radius: 12px;
+    cursor: pointer;
+    font-family: 'Baloo Bhaina 2', cursive;
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: #fff;
+    border: none;
+    box-shadow: 0 2px 12px 0 #f357a850;
+    transition: background 0.3s, color 0.3s, box-shadow 0.3s, transform 0.1s;
+    letter-spacing: 1.5px;
+    width: 100%;
+    max-width: 220px;
+}
+#reset:hover {
+    background: linear-gradient(90deg, #f357a8 0%, #7b2ff2 100%);
+    color: #fff;
+    transform: scale(1.05);
+    box-shadow: 0 4px 24px 0 #f357a850;
+}
+
+/* Responsive image box */
+.imgbox img {
+    width: 0;
+    transition: width 1s cubic-bezier(.68,-0.55,.27,1.55);
+    margin-top: 18px;
+    border-radius: 18px;
+    box-shadow: 0 4px 24px 0 #f357a850;
+    max-width: 100%;
+    height: auto;
+}
+.imgbox img.active {
+    width: 180px;
+}
+@media (max-width: 366px) {
+    .imgbox img.active {
+        width: 100px;
+    }
+}
+
+/* Remove borders for edge boxes */
+.br-0 { border-right: 0; }
+.bl-0 { border-left: 0; }
+.bt-0 { border-top: 0; }
+.bb-0 { border-bottom: 0; }
